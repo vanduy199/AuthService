@@ -25,6 +25,7 @@ const userSchema = new mongoose.Schema(
     refreshToken: {
       type: String,
       select: false,
+      index: true,
     },
     isActive: {
       type: Boolean,

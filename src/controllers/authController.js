@@ -84,7 +84,8 @@ const refreshToken = async (req, res) => {
     await user.save();
 
     return res.status(200).json({ accessToken, refreshToken: newRefreshToken });
-  } catch {
+  } catch (err) {
+    console.error('refreshToken error:', err.message);
     return res.status(401).json({ message: 'Invalid or expired refresh token' });
   }
 };

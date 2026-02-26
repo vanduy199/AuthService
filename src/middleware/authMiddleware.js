@@ -11,7 +11,8 @@ const protect = (req, res, next) => {
     const decoded = verifyAccessToken(token);
     req.user = decoded;
     next();
-  } catch {
+  } catch (err) {
+    console.error('authMiddleware error:', err.message);
     return res.status(401).json({ message: 'Invalid or expired access token' });
   }
 };
