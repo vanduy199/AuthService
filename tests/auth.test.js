@@ -7,7 +7,10 @@ process.env.JWT_ACCESS_EXPIRES_IN = '15m';
 process.env.JWT_REFRESH_EXPIRES_IN = '7d';
 process.env.BCRYPT_SALT_ROUNDS = '1';
 
-jest.mock('../src/config/db', () => jest.fn().mockResolvedValue(undefined));
+jest.mock('../src/config/db', () => ({
+  connectDB: jest.fn().mockResolvedValue(undefined),
+  disconnectDB: jest.fn().mockResolvedValue(undefined),
+}));
 jest.mock('../src/models/userModel');
 
 const User = require('../src/models/userModel');
